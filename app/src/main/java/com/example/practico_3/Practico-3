@@ -1,0 +1,59 @@
+Practico 3
+Fecha de presentación: 18/05/2026
+
+Lista de tareas con etiquetas
+
+Desarrollar una aplicación móvil en Android Jetpack Compose utilizando Kotlin, Android
+Jetpack Compose y Room para gestionar tareas personales con etiquetas, prioridades y
+fechas de vencimiento. La aplicación deberá permitir crear, editar, eliminar y consultar
+tareas, almacenando toda la información localmente mediante una base de datos.
+
+
+Requerimientos funcionales
+1. Gestión de tareas
+• Crear una nueva tarea.
+• Editar una tarea existente.
+• Eliminar una tarea.
+• Marcar una tarea como completada o pendiente.
+• Consultar el detalle de una tarea.
+
+2. Datos de la tarea
+• Título (obligatorio).
+• Descripción (opcional).
+• Fecha de vencimiento (opcional).
+• Prioridad (Alta, Media o Baja).
+• Estado (Siempre se crea como pendiente, pero se puede marcar completada)
+• Fecha de creación automática.
+
+3. Gestión de etiquetas
+• Crear etiquetas personalizadas.
+• Asociar múltiples etiquetas a una tarea.
+• Desasociar etiquetas de una tarea.
+• Eliminar etiquetas.
+
+4. Visualización de tareas
+• Mostrar una lista de todas las tareas.
+• Mostrar un indicador visual de prioridad que señale las tareas de alguna forma
+con algún color.
+• Mostrar el estado de completado o pendiente.
+• Mostrar la fecha de vencimiento.
+
+5. Filtros y búsquedas
+• Buscar tareas por título.
+• Filtrar por estado.
+• Filtrar por prioridad.
+• Filtrar por etiqueta.
+
+6. Ordenamiento
+• Ordenar por fecha de vencimiento.
+• Ordenar por fecha de creación.
+• Ordenar por prioridad.
+• Ordenar por título.
+
+Requerimientos no funcionales
+• Interfaz: Android Jetpack Compose.
+• Persistencia: Base de datos con Room
+• Arquitectura: MVVM.
+• Manejo de estado reactivo con StateFlow.
+• Toda la información deberá almacenarse localmente.
+• Los datos deberán mantenerse disponibles al reiniciar la aplicación.
