@@ -1,7 +1,6 @@
 ﻿package com.example.practico_3.data.daos
 
 import com.example.practico_3.data.entidades.*
-import com.example.practico_3.data.daos.*
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert

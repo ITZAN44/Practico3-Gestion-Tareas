@@ -19,6 +19,15 @@ class TareaRepositorio(private val tareaDao: TareaDao) {
     fun obtenerTareaPorId(id: Int): Flow<TareaConEtiquetas> {
         return tareaDao.getTareaById(id)
     }
+    fun obtenerTareaPorPrioridad(id: Int): Flow<TareaConEtiquetas> {
+        return tareaDao.getTareaByPrioridad(id)
+    }
+    fun obtenerTareaPorEstado(bandera: Boolean): Flow<TareaConEtiquetas> {
+        return tareaDao.getTareaByEstado(bandera)
+    }
+    fun obtenerTareasFiltradas(query: String, estado: Boolean?, prioridad: Int?, etiquetaId: Int?, orden: String): Flow<List<TareaConEtiquetas>> {
+        return tareaDao.getTareasFiltradas(query, estado, prioridad, etiquetaId, orden)
+    }
     suspend fun agregarEtiquetaATarea(tareaId: Int, etiquetaId: Int) = withContext(Dispatchers.IO) {
         tareaDao.insertTareaEtiquetaCrossRef(TareaEtiquetaCrossRef(tareaId, etiquetaId))
     }

@@ -1,4 +1,4 @@
-package com.example.practico_3.ui
+package com.example.practico_3.ui.views
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -9,11 +9,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.layout.FlowRow
+import com.example.practico_3.ui.viewmodels.TareaViewModel
+import kotlinx.coroutines.flow.flowOf
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FormularioTarea(viewModel: TareaViewModel, tareaId: Int? = null, onNavigateBack: () -> Unit) {
-    val tareaConEtiquetas by (if (tareaId != null) viewModel.obtenerTarea(tareaId) else kotlinx.coroutines.flow.flowOf(null))
+    val tareaConEtiquetas by (if (tareaId != null) viewModel.obtenerTarea(tareaId) else flowOf(null))
         .collectAsStateWithLifecycle(initialValue = null)
 
     var titulo by remember { mutableStateOf("") }
@@ -35,8 +40,8 @@ fun FormularioTarea(viewModel: TareaViewModel, tareaId: Int? = null, onNavigateB
                 descripcion = it.descripcion ?: ""
                 prioridad = it.prioridad
                 fechaVencimiento = it.fechaVencimiento?.let { f ->
-                    val sdf = java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.getDefault())
-                    sdf.format(java.util.Date(f))
+                    val sdf = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+                    sdf.format(Date(f))
                 } ?: ""
                 
                 // Cargar etiquetas actuales de la tarea
@@ -106,7 +111,9 @@ fun FormularioTarea(viewModel: TareaViewModel, tareaId: Int? = null, onNavigateB
         Spacer(modifier = Modifier.height(16.dp))
 
         if (tareaId != null && tareaConEtiquetas != null) {
-            val fechaCreacionStr = java.text.SimpleDateFormat("dd/MM/yyyy HH:mm", java.util.Locale.getDefault()).format(java.util.Date(tareaConEtiquetas!!.tarea.fechaCreacion))
+            val fechaCreacionStr = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(
+                Date(tareaConEtiquetas!!.tarea.fechaCreacion)
+            )
             Text("Creada el: $fechaCreacionStr", style = MaterialTheme.typography.bodySmall)
             Spacer(modifier = Modifier.height(16.dp))
         }
@@ -154,7 +161,7 @@ fun FormularioTarea(viewModel: TareaViewModel, tareaId: Int? = null, onNavigateB
                 } else {
                     val fechaLong = try {
                         if (fechaVencimiento.isNotBlank()) {
-                            java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.getDefault()).parse(fechaVencimiento)?.time
+                            SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).parse(fechaVencimiento)?.time
                         } else null
                     } catch (e: Exception) {
                         null

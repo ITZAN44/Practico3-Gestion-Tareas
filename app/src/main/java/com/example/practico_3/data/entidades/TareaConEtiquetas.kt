@@ -1,7 +1,5 @@
 ﻿package com.example.practico_3.data.entidades
 
-import com.example.practico_3.data.entidades.*
-import com.example.practico_3.data.daos.*
 import androidx.room.Embedded
 import androidx.room.Junction
 import androidx.room.Relation

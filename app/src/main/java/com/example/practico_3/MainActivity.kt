@@ -6,10 +6,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.practico_3.ui.FormularioTarea
-import com.example.practico_3.ui.PantallaPrincipal
-import com.example.practico_3.ui.PantallaEtiquetas
-import com.example.practico_3.ui.TareaViewModel
+import com.example.practico_3.ui.views.FormularioTarea
+import com.example.practico_3.ui.views.PantallaPrincipal
+import com.example.practico_3.ui.views.PantallaEtiquetas
+import com.example.practico_3.ui.viewmodels.TareaViewModel
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
