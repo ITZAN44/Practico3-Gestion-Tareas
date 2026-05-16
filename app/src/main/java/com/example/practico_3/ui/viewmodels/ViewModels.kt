@@ -72,9 +72,6 @@ class TareaViewModel(application: Application) : AndroidViewModel(application) {
             filters.orden.name
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    val todasLasTareas = repositorio.todasLasTareas
-
     fun obtenerTarea(id: Int) = repositorio.obtenerTareaPorId(id)
 
     fun agregarTarea(titulo: String, descripcion: String?, fechaVencimiento: Long?, prioridad: Int, etiquetasIds: List<Int> = emptyList()) = viewModelScope.launch {
@@ -90,12 +87,6 @@ class TareaViewModel(application: Application) : AndroidViewModel(application) {
     
     fun cambiarEstadoCompletado(tarea: Tarea) = viewModelScope.launch {
         repositorio.actualizar(tarea.copy(estaCompletada = !tarea.estaCompletada))
-    }
-    fun agregarEtiquetaATarea(tareaId: Int, etiquetaId: Int) = viewModelScope.launch {
-        repositorio.agregarEtiquetaATarea(tareaId, etiquetaId)
-    }
-    fun removerEtiquetaDeTarea(tareaId: Int, etiquetaId: Int) = viewModelScope.launch {
-        repositorio.removerEtiquetaDeTarea(tareaId, etiquetaId)
     }
     fun sincronizarEtiquetasDeTarea(tareaId: Int, etiquetasNuevasIds: List<Int>) = viewModelScope.launch {
         val tareaConEtiquetas = repositorio.obtenerTareaPorId(tareaId).first()

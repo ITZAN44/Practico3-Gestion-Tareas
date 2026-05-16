@@ -6,7 +6,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 class TareaRepositorio(private val tareaDao: TareaDao) {
-    val todasLasTareas: Flow<List<TareaConEtiquetas>> = tareaDao.getAllTareas()
     suspend fun insertar(tarea: Tarea): Long = withContext(Dispatchers.IO) {
         tareaDao.insertTarea(tarea)
     }
@@ -18,12 +17,6 @@ class TareaRepositorio(private val tareaDao: TareaDao) {
     }
     fun obtenerTareaPorId(id: Int): Flow<TareaConEtiquetas> {
         return tareaDao.getTareaById(id)
-    }
-    fun obtenerTareaPorPrioridad(id: Int): Flow<TareaConEtiquetas> {
-        return tareaDao.getTareaByPrioridad(id)
-    }
-    fun obtenerTareaPorEstado(bandera: Boolean): Flow<TareaConEtiquetas> {
-        return tareaDao.getTareaByEstado(bandera)
     }
     fun obtenerTareasFiltradas(query: String, estado: Boolean?, prioridad: Int?, etiquetaId: Int?, orden: String): Flow<List<TareaConEtiquetas>> {
         return tareaDao.getTareasFiltradas(query, estado, prioridad, etiquetaId, orden)

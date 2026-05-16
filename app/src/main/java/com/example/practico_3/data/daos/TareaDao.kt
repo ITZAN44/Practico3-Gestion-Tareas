@@ -12,18 +12,8 @@ interface TareaDao {
     @Delete
     fun deleteTarea(tarea: Tarea): Int
     @Transaction
-    @Query("SELECT * FROM tareas")
-    fun getAllTareas(): Flow<List<TareaConEtiquetas>>
-    @Transaction
     @Query("SELECT * FROM tareas WHERE id = :tareaId")
     fun getTareaById(tareaId: Int): Flow<TareaConEtiquetas>
-    @Transaction
-    @Query("SELECT * FROM tareas WHERE prioridad = :prioridadId")
-    fun getTareaByPrioridad(prioridadId: Int): Flow<TareaConEtiquetas>
-    @Transaction
-    @Query("SELECT * FROM tareas WHERE esta_completada = :flag")
-    fun getTareaByEstado(flag: Boolean): Flow<TareaConEtiquetas>
-
     @Transaction
     @Query("""
         SELECT * FROM tareas 
